@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/atkinson-hyperlegible-mono';
+
+/*
+ * Atkinson Hyperlegible was drawn so that similar characters (1, l, I, 0, O)
+ * cannot be confused, which suits a page full of keys and pseudocode.
+ */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+
+  --color-ink-950: #0a1022;
+  --color-ink-900: #0f1730;
+  --color-ink-850: #141e3c;
+  --color-ink-800: #1b274b;
+  --color-ink-700: #2a3866;
+  --color-ink-600: #3d4d82;
+  --color-mist: #eaf0ff;
+  --color-haze: #a9b6da;
+  --color-good: #5be49b;
+  --color-warn: #ff9a70;
+  --color-note: #ffd166;
+  --color-accent: var(--accent);
+}
+
+:root {
+  --accent: #38c6f4;
+  color-scheme: dark;
+}
+
+html {
+  scrollbar-color: var(--color-ink-600) transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background: linear-gradient(180deg, rgb(30 43 82 / 0.62), rgb(17 26 54 / 0.72));
+    box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(14px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-ink-700);
+    background: var(--color-ink-800);
+    color: var(--color-mist);
+    font-weight: 600;
+    font-size: 0.925rem;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--color-ink-700));
+    background: var(--color-ink-700);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: #0a1022;
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--accent) 82%, white);
+  }
+  .btn-icon {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .field {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-ink-700);
+    background: var(--color-ink-950);
+    color: var(--color-mist);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .field::placeholder {
+    color: #7787b3;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-warn);
+  }
+
+  .seg {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--color-ink-700);
+    background: var(--color-ink-950);
+  }
+  .seg button {
+    min-height: 2.1rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 0.6rem;
+    color: var(--color-haze);
+    font-weight: 600;
+    font-size: 0.925rem;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed='true'] {
+    background: var(--color-ink-700);
+    color: white;
+  }
+
+  input[type='range'] {
+    accent-color: var(--accent);
+    width: 100%;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
